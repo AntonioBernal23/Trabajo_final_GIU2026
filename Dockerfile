@@ -1,4 +1,3 @@
-
 # ==========================================
 # 1. Compilar Tailwind y Vite
 # ==========================================
@@ -16,20 +15,22 @@ RUN npm run build
 # ==========================================
 # 2. Preparar Laravel con PHP 8.3
 # ==========================================
-FROM php:8.3-apache
+FROM php:8.3-apache-bookworm
 
 # Instalar dependencias y extensiones PHP
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     unzip \
     git \
     libzip-dev \
     libpng-dev \
-    libjpeg62-turbo-dev \
+    libjpeg-dev \
     libfreetype6-dev \
     libxml2-dev \
     libicu-dev \
+    libonig-dev \
+    libsqlite3-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install \
+    && docker-php-ext-install -j$(nproc) \
         pdo_mysql \
         pdo_sqlite \
         mbstring \
@@ -40,7 +41,6 @@ RUN apt-get update && apt-get install -y \
         zip \
         intl \
         opcache \
-        xml \
     && rm -rf /var/lib/apt/lists/*
 
 # Instalar Composer
