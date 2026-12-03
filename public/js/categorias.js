@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
             .trim()
-            .replace(/\s+/g, "-");
+            .replace(/\s+/g, " ");
     }
 
     function cumpleBusqueda(articulo, textoBusqueda) {
@@ -76,9 +76,10 @@ document.addEventListener("DOMContentLoaded", function () {
             return true;
         }
 
-        let nombreClase = articulo.className.toLowerCase();
+        let titulo = articulo.querySelector(".producto-titulo");
+        let nombreProducto = normalizarTexto(titulo ? titulo.textContent : "");
 
-        return nombreClase.includes(textoBusqueda);
+        return nombreProducto.includes(textoBusqueda);
     }
 
     // ---------- Acciones ----------
@@ -162,60 +163,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Función cuando el mouse entra al producto
     function accionMouseOver(productDiv) {
-        // Borde rojo al entrar el mouse
-        productDiv.classList.remove("border-gray-400");
-        productDiv.classList.add("border-red-500");
-
-        // Efecto 1: cambiar el fondo de la tarjeta
-        productDiv.classList.remove("bg-white");
-        productDiv.classList.add("bg-blue-50");
+        productDiv.classList.add("is-highlighted");
 
         // Obtener la imagen del producto
         let imagen = productDiv.getElementsByClassName("producto-img")[0];
 
-        // Efecto 2: aumentar y girar ligeramente la imagen
         if (imagen) {
-            imagen.classList.add("scale-110");
-            imagen.classList.add("rotate-2");
-        }
-
-        // Obtener el título del producto
-        let titulo = productDiv.getElementsByClassName("producto-titulo")[0];
-
-        // Efecto 3: cambiar el color del título
-        if (titulo) {
-            titulo.classList.remove("text-slate-800");
-            titulo.classList.add("text-blue-700");
+            imagen.classList.add("is-animating");
         }
     }
 
     // Función cuando el mouse sale del producto
     function accionMouseOut(productDiv) {
 
-        // Restaurar el fondo
-        productDiv.classList.remove("bg-blue-50");
-        productDiv.classList.add("bg-white");
-
-        // Restaurar borde gris al salir el mouse
-        productDiv.classList.remove("border-red-500");
-        productDiv.classList.add("border-gray-400");
+        productDiv.classList.remove("is-highlighted");
 
         // Obtener la imagen
         let imagen = productDiv.getElementsByClassName("producto-img")[0];
 
-        // Restaurar tamaño y rotación
         if (imagen) {
-            imagen.classList.remove("scale-110");
-            imagen.classList.remove("rotate-2");
-        }
-
-        // Obtener el título
-        let titulo = productDiv.getElementsByClassName("producto-titulo")[0];
-
-        // Restaurar el color
-        if (titulo) {
-            titulo.classList.remove("text-blue-700");
-            titulo.classList.add("text-slate-800");
+            imagen.classList.remove("is-animating");
         }
     }
 
